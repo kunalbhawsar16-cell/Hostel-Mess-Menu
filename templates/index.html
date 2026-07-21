@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Hostel Mess Menu</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<h1>🍽 Hostel Mess Menu</h1>
+
+<h2>Select Day</h2>
+
+<select id="daySelect" onchange="showMenu(this.value)">
+
+<option value="">-- Select Day --</option>
+
+{% for day in menu %}
+
+<option value="{{day}}">{{day}}</option>
+
+{% endfor %}
+
+</select>
+
+<div id="menuBox"></div>
+
+<script>
+
+const menu = {{ menu | tojson }};
+
+function showMenu(day){
+
+if(day==""){
+
+document.getElementById("menuBox").innerHTML="";
+
+return;
+
+}
+
+let html=`<h2>${day}</h2>`;
+
+for(let meal in menu[day]){
+
+html+=`
+
+<div class="card">
+
+<h3>${meal}</h3>
+
+<p><b>Food :</b> ${menu[day][meal].Food}</p>
+
+<p>Calories : ${menu[day][meal].Calories}</p>
+
+<p>Protein : ${menu[day][meal].Protein}</p>
+
+<p>Carbs : ${menu[day][meal].Carbs}</p>
+
+<p>Fat : ${menu[day][meal].Fat}</p>
+
+</div>
+
+`;
+
+}
+
+document.getElementById("menuBox").innerHTML=html;
+
+}
+
+</script>
+
+</body>
+
+</html>
